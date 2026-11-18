@@ -13,6 +13,10 @@
 Yaya Wang, Yan’an Jiang, Huajun Fu, Yikang Zhao, Zhao Xu. "The clinical value of the Duke Anesthesia Resistance Scale in predicting postoperative delirium after hip fracture surgery: a retrospective study". *PeerJ* 11:e16535 (2023).
 DOI: <https://doi.org/10.7717/peerj.16535> · Europe PMC: <https://europepmc.org/article/PMC/PMC10704981>
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 Supplemental Information 1, "Raw Data" (`peerj-11-16535-s001.xlsx`), has sheets `POD` (26 rows) and `nonPOD` (125 rows) of 19 columns each; the repository's CSV transcribes both. The paper says:
@@ -194,7 +198,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding statement). "This study was supported by the Shaanxi Provincial People’s Hospital Science and Technology Development Incubation Fund (2022YJY-34). The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
