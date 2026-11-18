@@ -31,12 +31,38 @@ Supplemental Information 1, "Raw Data" (`peerj-11-16535-s001.xlsx`), has sheets 
 The recipe, in MATLAB (the stream is MATLAB's default generator):
 
 ```matlab
-rng(0);
-z = randn(2187,1);                       % one stream; blocks below are slices of z
-age_POD    = round(78.56 + 7.31*z(27:52));      % z index = 0-based stream position + 1
-age_nonPOD = round(63.31 + 2.65*z(53:177));
-BMI_POD    = round(100*(24.79 + 1.82*z(178:203)))/100;   % rows stored in a different order
-% ... the other columns are listed in the table below
+rng(0);                                  % MATLAB default generator, seed 0
+z = randn(2187,1);                       % one stream; every block below is a slice of z
+                                         % z(k+1) is the draw at 0-based stream position k
+% Positions 0-25 and 1562-2061 of the stream are drawn but not used.
+
+% POD sheet (26 rows): mean + SD*z, rounded to the printed precision
+age_POD        = round(78.56 + 7.31*z(27:52));                    % age, position 26
+BMI_POD        = round(100*(24.79 + 1.82*z(178:203)))/100;        % BMI (kg/m2), position 177
+MMSE_POD       = round(26.45 + 1.26*z(329:354));                  % preoperative MMSE score, position 328
+surgtime_POD   = round(10*(85.26 + 16.25*z(480:505)))/10;         % surgical time (min), position 479
+bloodloss_POD  = round(10*(274.24 + 35.89*z(532:557)))/10;        % Intraoperative blood loss(ml), position 531
+DARS_POD       = round(23.32 + 2.41*z(558:583));                  % DARS score, position 557
+stay_POD       = round(10.89 + 1.65*z(1084:1109));                % length of hospital stay (d), position 1083
+albumin_POD    = round(10*(33.11 + 7.34*z(1235:1260)))/10;        % albumin (g/L), position 1234
+hemoglobin_POD = round(10*(110.54 + 2.37*z(1261:1286)))/10;       % hemoglobin (g/L), position 1260
+neutrophil_POD = round(10*(6.58 + 2.13*z(1287:1312)))/10;         % neutrophil count (x10^9/L), position 1286
+
+% nonPOD sheet (125 rows)
+age_nonPOD        = round(63.31 + 2.65*z(53:177));                % age, position 52
+BMI_nonPOD        = round(100*(25.12 + 1.94*z(204:328)))/100;     % BMI (kg/m2), position 203
+MMSE_nonPOD       = round(26.23 + 1.38*z(355:479));               % preoperative MMSE score, position 354
+surgtime_nonPOD   = round(10*(84.41 + 16.78*z(584:708)))/10;      % surgical time (min), position 583
+bloodloss_nonPOD  = round(10*(270.66 + 38.21*z(834:958)))/10;     % Intraoperative blood loss(ml), position 833
+DARS_nonPOD       = round(35.18 + 5.69*z(959:1083));              % DARS score, position 958
+stay_nonPOD       = round(9.82 + 2.11*z(1110:1234));              % length of hospital stay (d), position 1109
+albumin_nonPOD    = round(10*(35.69 + 6.82*z(1313:1437)))/10;     % albumin (g/L), position 1312
+hemoglobin_nonPOD = round(10*(111.27 + 2.89*z(1438:1562)))/10;    % hemoglobin (g/L), position 1437
+neutrophil_nonPOD = round(10*(6.41 + 2.35*z(2063:2187)))/10;      % neutrophil count (x10^9/L), position 2062
+
+% Age, albumin, hemoglobin and neutrophil count are stored in draw order (sheet row i = draw i).
+% The other columns hold the same values in a different row order.
+disp([age_POD BMI_POD albumin_POD hemoglobin_POD]);               % first columns of the POD sheet
 ```
 
 - Each column of each sheet is one block of consecutive `randn` values, `mean + SD*z`, rounded to the printed precision (whole numbers, 0.01 for BMI, 0.1 otherwise). Blocks, by 0-based stream position of the first draw:
